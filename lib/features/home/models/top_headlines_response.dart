@@ -1,9 +1,9 @@
-class TopHeadlinesResponse {
+class ApiResponse {
   final String? status;
   final int? totalResults;
   final List<Article>? articles;
 
-  const TopHeadlinesResponse({
+  const ApiResponse({
     required this.status,
     required this.totalResults,
     this.articles,
@@ -17,8 +17,8 @@ class TopHeadlinesResponse {
     };
   }
 
-  factory TopHeadlinesResponse.fromMap(Map<String, dynamic> map) {
-    return TopHeadlinesResponse(
+  factory ApiResponse.fromMap(Map<String, dynamic> map) {
+    return ApiResponse(
       status: map['status'] != null ? map['status'] as String : null,
       totalResults: map['totalResults'] != null
           ? map['totalResults'] as int

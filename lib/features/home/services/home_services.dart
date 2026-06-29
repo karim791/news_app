@@ -6,21 +6,24 @@ import 'package:news_app/features/home/models/top_headlines_response.dart';
 class HomeServices {
   final aDio = Dio();
 
-  Future<TopHeadlinesResponse> getTopHeadlines(TopHeadlinesBody body) async {
+  Future<ApiResponse> getTopHeadlines(TopHeadlinesBody body) async {
     try {
-      final header = {'Authorization': 'Bearer ${AppConstants.apiKey}',};
+      aDio.options.baseUrl = AppConstants.baseUrl;
+      final header = {'Authorization': 'Bearer ${AppConstants.apiKey}'};
       final response = await aDio.get(
-        '${AppConstants.baseUrl}${AppConstants.topHeadlines}',
+        AppConstants.topHeadlines,
         queryParameters: body.toMap(),
         options: Options(headers: header),
       );
       if (response.statusCode == 200) {
-        return TopHeadlinesResponse.fromMap(response.data);
+        return ApiResponse.fromMap(response.data);
       } else {
-        throw Exception('Failed to oad top headlines');
+        throw Exception(response.statusMessage);
       }
     } catch (e) {
       rethrow;
     }
   }
+
+  
 }

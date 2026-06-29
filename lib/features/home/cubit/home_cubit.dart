@@ -25,7 +25,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> getRecommendationData() async {
     emit(GetRecommendationLoading());
     try {
-      final body = TopHeadlinesBody( page: 1, pageSize: 15);
+      final body = TopHeadlinesBody(page: 1, pageSize: 15);
       final result = await homeServices.getTopHeadlines(body);
 
       emit(GetRecommendationLoaded(result.articles));
@@ -33,4 +33,5 @@ class HomeCubit extends Cubit<HomeState> {
       emit(GetRecommendationError(e.toString()));
     }
   }
+
 }

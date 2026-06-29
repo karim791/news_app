@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/utils/route/app_routes.dart';
 import 'package:news_app/core/views/widgets/general_button.dart';
 import 'package:news_app/features/home/cubit/home_cubit.dart';
 import 'package:news_app/features/home/views/widgets/carousel_widget.dart';
@@ -11,26 +12,29 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<ScaffoldState> key = GlobalKey();
+    final GlobalKey<ScaffoldState> _key = GlobalKey();
     final size = MediaQuery.of(context).size;
     return BlocProvider(
       create: (context) {
         final homeCubit = HomeCubit();
-        homeCubit.getTopHeadlinesData();
         homeCubit.getRecommendationData();
+        homeCubit.getTopHeadlinesData();
         return homeCubit;
       },
       child: Scaffold(
-        key: key,
+        key: _key,
         appBar: AppBar(
           leading: GeneralButton(
             icon: Icons.menu,
             onTap: () {
-              key.currentState!.openDrawer();
+              _key.currentState!.openDrawer();
             },
           ),
           actions: [
-            GeneralButton(icon: Icons.search, onTap: () {}),
+            GeneralButton(
+              icon: Icons.search,
+              onTap: () => Navigator.pushNamed(context, AppRoutes.searchPage),
+            ),
             GeneralButton(icon: Icons.notifications_none, onTap: () {}),
           ],
         ),
@@ -38,9 +42,9 @@ class HomePage extends StatelessWidget {
         body: Builder(
           builder: (context) {
             final homeCubit = BlocProvider.of<HomeCubit>(context);
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: SingleChildScrollView(
+            return SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: Column(
                   children: [
                     TitleHeadlineWidget(title: 'Breaking News', onTap: () {}),
@@ -52,7 +56,9 @@ class HomePage extends StatelessWidget {
                           current is TopHeadlinesError,
                       builder: (context, state) {
                         if (state is TopHeadlinesLoading) {
-                          return const Center(child:CircularProgressIndicator.adaptive());
+                          return const Center(
+                            child: CircularProgressIndicator.adaptive(),
+                          );
                         } else if (state is TopHeadlinesLoaded) {
                           final articles = state.articles ?? [];
                           return SizedBox(
@@ -67,7 +73,10 @@ class HomePage extends StatelessWidget {
                         }
                       },
                     ),
-                    TitleHeadlineWidget(title: 'Recommendation', onTap: () {}),
+                    TitleHeadlineWidget(
+                      title: 'Recommendation',
+                      onTap: () {},
+                    ),
                     SizedBox(height: size.height * 0.01),
                     BlocBuilder<HomeCubit, HomeState>(
                       bloc: homeCubit,

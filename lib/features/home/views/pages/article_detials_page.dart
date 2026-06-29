@@ -23,7 +23,7 @@ class ArticleDetialsPage extends StatelessWidget {
           CachedNetworkImage(
             imageUrl:
                 article.urlToImage ??
-                'https://systass.org/placeholder-2-1-png/',
+                'https://i0.wp.com/systass.org/wp-content/uploads/2023/11/placeholder-2-1.png',
             fit: BoxFit.cover,
             width: double.infinity,
             height: size.height * 0.5,
@@ -127,7 +127,7 @@ class ArticleDetialsPage extends StatelessWidget {
                               CircleAvatar(
                                 backgroundImage: CachedNetworkImageProvider(
                                   article.urlToImage ??
-                                      'https://systass.org/placeholder-2-1-png/',
+                                      'https://i0.wp.com/systass.org/wp-content/uploads/2023/11/placeholder-2-1.png',
                                 ),
                               ),
                               SizedBox(width: size.width * 0.02),
